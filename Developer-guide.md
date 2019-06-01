@@ -80,8 +80,65 @@ public class MyCustomLanguage implements ILanguage {
 ### 3. Implement your own checker
 #### 3.1. Using plain Java implementation
 
-#### 3.2. Using LEX
+You can write your own checker in pure Java by overriding [AbstractChecker](https://github.com/lequal/i-CodeCNES/blob/master/icode-core/src/main/java/fr/cnes/icode/datas/AbstractChecker.java) abstract class. You need to implement `run()` method.
 
+``` java
+public abstract List<CheckResult> run() throws IOException, JFlexException;
+```
+
+This method should return content the value returned by `getCheckResults()` which is a list built by calling `setError()` when your algorithm finds some issue on the file given by `getInputFile()`.
+
+``` java
+public List<CheckResult> getCheckResults();
+```
+
+``` java
+protected void setError(final String pLocation, final String pMessage, final int pLine);
+```
+
+``` java
+public File getInputFile();
+```
+
+> Do not override `name`, `id`, `languageId` and `inputFile`: they will be automatically built by i-Code framework through information you gave in `xml` rules definition file.
+
+#### 3.2. Using LEX
+For writing some `lex` checkers you can find examples here:
+* [Shell examples (1)](https://github.com/lequal/i-CodeCNES/tree/master/shell-rules/src/main/resources/lex)
+* [Shell examples (2)](https://github.com/lequal/i-CodeCNES/tree/master/shell-metrics/src/main/resources/lex)
+* [Fortran examples (1)](https://github.com/lequal/i-CodeCNES/tree/master/fortran77-rules/src/main/resources/lex)
+* [Fortran examples (2)](https://github.com/lequal/i-CodeCNES/tree/master/fortran77-metrics/src/main/resources/lex)
+* [C examples](https://github.com/lequal/icode-custom-plugin-example/tree/master/src/main/resources/lex)
+
+And to build your lex simply add these lines into your `pom.xml`.
+
+``` xml
+<!-- generate the lex code -->
+<build>
+    <plugins>
+        <plugin>
+            <groupId>de.jflex</groupId>
+            <artifactId>jflex-maven-plugin</artifactId>
+            <version>${jflex.version}</version>
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>generate</goal>
+                    </goals>
+                    <configuration>
+                        <minimize>true</minimize>
+                        <lexDefinitions>
+                            <lexDefinition>src/main/resources/lex</lexDefinition>
+                        </lexDefinitions>
+                    </configuration>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+```
+
+> This code assumes your `lex` files lay in `src/main/resources/lex`.
 
 ### 4. Expose your checkers
 
