@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Quick-start](Quick-start)
 * [Developer guide](Developer-guide)
   * [1. Create your project](Developer-guide#1-Create-your-project)
   * [2. Declare your own language](Developer-guide#2-Declare-your-own-language)
