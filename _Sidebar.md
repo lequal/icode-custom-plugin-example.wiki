@@ -1,9 +1,7 @@
-[Create your project](#1-Create-your-project)
-
-[Create your project](#1-Create-your-project)
-
-[Create your project](#1-Create-your-project)
-
-[Create your project](#1-Create-your-project)
-
-[Create your project](#1-Create-your-project)
+* [Home](Home)
+* [Developer guide](Developer-guide)
+  * [1. Create your project](#1-Create-your-project)
+  * [2. Declare your own language](#2-Declare-your-own-language)
+  * [3. Implement your own checker](#3-Implement-your-own-checker)
+  * [4. Expose your checkers](#4-Expose-your-checkers)
+  * [5. Test your plugin](#5-Test-your-plugin)
