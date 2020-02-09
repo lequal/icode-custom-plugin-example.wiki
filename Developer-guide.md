@@ -80,7 +80,7 @@ public class MyCustomLanguage implements ILanguage {
 ### 3. Implement your own checker
 #### 3.1. Using plain Java implementation
 
-You can write your own checker in pure Java by overriding [AbstractChecker](https://github.com/lequal/i-CodeCNES/blob/master/icode-core/src/main/java/fr/cnes/icode/datas/AbstractChecker.java) abstract class. You need to implement `run()` method.
+You can write your own checker in pure Java by overriding [AbstractChecker](https://github.com/lequal/i-CodeCNES/blob/master/icode-core/src/main/java/fr/cnes/icode/data/AbstractChecker.java) abstract class. You need to implement `run()` method.
 
 ``` java
 public abstract List<CheckResult> run() throws IOException, JFlexException;
@@ -163,12 +163,12 @@ In the project's `resources`, add an `xml` file containing checkers definition.
 
 > Attribute `class` shall point to the real implementation class of the checker but attribute `id` can be set to any unique value.
 
-Then, override [CheckersDefinition](https://github.com/lequal/i-CodeCNES/blob/master/icode-core/src/main/java/fr/cnes/icode/datas/CheckersDefinition.java) class to declare your checkers in code by adding your XML definition through `addFromResources()` method.
+Then, override [CheckersDefinition](https://github.com/lequal/i-CodeCNES/blob/master/icode-core/src/main/java/fr/cnes/icode/data/CheckersDefinition.java) class to declare your checkers in code by adding your XML definition through `addFromResources()` method.
 
 ``` java
 package fr.cnes.icode.mycustomplugin.checkers;
 
-import fr.cnes.icode.datas.CheckersDefinition;
+import fr.cnes.icode.data.CheckersDefinition;
 
 /**
  * Define checkers to be supported by this plugin.
@@ -197,13 +197,20 @@ Testing your plugin is as easy as copy & paste this [generic test class](https:/
 * Name of the class to test
 
 ``` java
-@Parameters(name = "TEST {index}: {4}")
-public static Iterable<Object[]> data() {
-    return Arrays.asList(new Object[][] {
-        {"/PRIMITIVE_TYPE/error.c", "/PRIMITIVE_TYPE/no_error.c", new int[]{ 72 }, new String[]{ "GLOBAL" }, NoFloat.class},
-        {"/FORBIDDEN_KEYWORDS/error.c", "/FORBIDDEN_KEYWORDS/no_error.c", new int[]{ 60, 62, 65, 71 }, new String[]{ "GLOBAL", "GLOBAL", "GLOBAL", "GLOBAL" }, NoToDo.class}
-    });
-} 
+package fr.cnes.icode.c.checkers;
+
+import fr.cnes.icode.test.ICodeCheckerTester;
+
+public class TestAllCCheckers implements ICodeCheckerTester {
+
+    public static Object[][] data() {
+        return new Object[][]{
+                {"/PRIMITIVE_TYPE/error.c", "/PRIMITIVE_TYPE/no_error.c", new int[]{72}, new String[]{"GLOBAL"}, NoFloat.class},
+                {"/FORBIDDEN_KEYWORDS/error.c", "/FORBIDDEN_KEYWORDS/no_error.c", new int[]{60, 62, 65, 71}, new String[]{"GLOBAL", "GLOBAL", "GLOBAL", "GLOBAL"}, NoToDo.class}
+        };
+    }
+
+}
 ```
 
-> These test method use parametric unit tests with JUnit.
+> This test method uses parametric unit tests with JUnit 5.
